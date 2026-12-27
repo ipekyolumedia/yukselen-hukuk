@@ -2,13 +2,13 @@
 
 Av. Arb. Metin Kazan (Etimesgut / Ankara) için web sitesi. Hazırlayan: İpekyolu Media.
 
-**Adres:** https://ipekyolumedia.github.io/yukselen-hukuk/
+**Adres:** https://avmetinkazan.com/
 
 Site statiktir; sunucu ve veritabanı yoktur.
 
 ## Yönetim paneli
 
-Adres: https://ipekyolumedia.github.io/yukselen-hukuk/yonetim · Kaynak: `src/panel/`
+Adres: https://avmetinkazan.com/yonetim · Kaynak: `src/panel/`
 
 - Başlıklar, metinler, logo, görseller, ekip, projeler, makaleler, hizmetler, politikalar ve iletişim bilgileri buradan değişir.
 - "Yayınla" düğmesi `src/site/icerik.json` dosyasına commit yazar; site 1-2 dakikada yeniden yayınlanır.

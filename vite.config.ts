@@ -6,7 +6,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import ICERIK from "./src/site/icerik.json";
 
-const SITE = "https://ipekyolumedia.github.io/yukselen-hukuk";
+const SITE = "https://avmetinkazan.com";
 const path = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 const out = path("./web-dist");
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -44,7 +44,7 @@ function writePages() {
 
 export default defineConfig({
   root: "web",
-  base: "/yukselen-hukuk/",
+  base: "/",
   publicDir: path("./public"),
   resolve: { alias: { "@": path("./src") } },
   build: { outDir: out, emptyOutDir: true },
