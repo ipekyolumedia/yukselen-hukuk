@@ -4,7 +4,7 @@
     "hero": "assets/arka-plan-adalet.jpg",
     "calculators": "assets/arka-plan-adalet.jpg",
     "contact": "assets/arka-plan-iletisim.jpg",
-    "projectsHeader": ""
+    "projectsHeader": "assets/yukleme/b285e0d5c652.webp"
   },
   "contact": {
     "phone": "0 551 590 73 40",
@@ -119,9 +119,9 @@
         },
         {
           "id": "toplumsal-sorunlarin-cozumu",
-          "title": "Toplumsal Sorunların Çözümü",
+          "title": "Birlikte Yaşama Kültürü",
           "info": "Armoni Yayıncılık",
-          "desc": "Toplumsal sorunların çözümüne dair yazılar.",
+          "desc": "",
           "link": "https://www.bkmkitap.com/metin-kazan-kitaplalri",
           "image": "assets/kitap-toplumsal-sorunlarin-cozumu-armoni.webp"
         }
