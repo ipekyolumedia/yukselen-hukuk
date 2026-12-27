@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/acy/Chrome";
 import { Avatar } from "@/components/acy/TeamStrip";
 import { RANDEVU_TEXT, wa } from "@/lib/acy-data";
-import { paragraphs, rich, seoHead, useSite, useTexts, u, asset } from "@/lib/site";
+import { Mono, paragraphs, rich, seoHead, useSite, useTexts, u, asset } from "@/lib/site";
 import { IconArrowUR, IconWhatsApp } from "@/components/acy/icons";
 
 export const Route = createFileRoute("/ekibimiz")({
@@ -12,14 +12,14 @@ export const Route = createFileRoute("/ekibimiz")({
 });
 
 function Ekibimiz() {
-  const { team = [] } = useSite();
+  const { team = [], menu } = useSite();
   const tx = useTexts();
   return (
     <PageShell active="ekibimiz">
       <section className="phead">
         <div className="acy-wrap phead__grid">
           <div>
-            <span className="acy-mono">[ Ekibimiz ]</span>
+            <Mono t={menu.team} />
             <h1>{rich(tx.teamPageTitle)}</h1>
           </div>
           <p>{tx.teamPageLede}</p>
@@ -34,7 +34,7 @@ function Ekibimiz() {
                 <a className="cta-ask" href={wa(RANDEVU_TEXT)} target="_blank" rel="noopener noreferrer"><IconWhatsApp size={16} /> Randevu al</a>
               </div>
               <div className="tm__body">
-                <span className="acy-mono">[ {m.title} ]</span>
+                <Mono t={m.title} />
                 <h2>{m.name}</h2>
                 {paragraphs(m.bio).map((p, i) => <p key={i}>{p}</p>)}
                 {m.id === "metin-kazan" && (

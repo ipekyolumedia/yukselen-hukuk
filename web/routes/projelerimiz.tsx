@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/acy/Chrome";
-import { asset, rich, seoHead, useSite, useTexts } from "@/lib/site";
+import { asset, Mono, rich, seoHead, useSite, useTexts } from "@/lib/site";
 import { IconArrowUR } from "@/components/acy/icons";
 
 export const Route = createFileRoute("/projelerimiz")({
@@ -24,7 +24,7 @@ function Cover({ b }) {
 }
 
 function Projelerimiz() {
-  const { projects = [], links = {}, images } = useSite();
+  const { projects = [], links = {}, images, menu } = useSite();
   const pbg = images.projectsHeader && asset(images.projectsHeader);
   const tx = useTexts();
   const writes = [
@@ -37,7 +37,7 @@ function Projelerimiz() {
       <section className="phead">
         <div className="acy-wrap phead__grid">
           <div>
-            <span className="acy-mono">[ Projelerimiz ]</span>
+            <Mono t={menu.projects} />
             <h1>{rich(tx.projectsTitle)}</h1>
           </div>
           {pbg ? <p className="phead__img" style={{ "--pbg": `url(${pbg})` }}><span>{tx.projectsLede}</span></p> : <p>{tx.projectsLede}</p>}
@@ -85,9 +85,9 @@ function Projelerimiz() {
       <section className="writes">
         <div className="acy-wrap writes__in">
           <div>
-            <span className="acy-mono acy-mono--light">[ Yazılarımız ]</span>
+            <Mono light t={tx.writesLabel} />
             <h2>{rich(tx.writesTitle)}</h2>
-            <p>Güncel yazılara yayımlandıkları sitelerden ulaşabilir, duyurular için Facebook sayfamızı takip edebilirsiniz.</p>
+            <p>{tx.writesText}</p>
           </div>
           <div className="writes__btns">
             {writes.map(({ href, t, s, I }) => (

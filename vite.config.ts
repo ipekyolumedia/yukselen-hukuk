@@ -4,7 +4,7 @@ import { defineConfig } from "vite";
 import { fileURLToPath } from "node:url";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import { ICERIK } from "./src/site/icerik";
+import ICERIK from "./src/site/icerik.json";
 
 const SITE = "https://ipekyolumedia.github.io/yukselen-hukuk";
 const path = (p: string) => fileURLToPath(new URL(p, import.meta.url));
@@ -34,6 +34,10 @@ function writePages() {
   }
   // Bilinmeyen adresler: uygulama "Sayfa bulunamadı" ekranını gösterir.
   writeFileSync(out + "/404.html", html.replace(/\s*<link rel="canonical"[^>]*>/, ""));
+  // Yönetim sayfası arama sonuçlarında çıkmasın; site haritasına da girmez.
+  writeFileSync(out + "/yonetim.html", html.replace(/\s*<link rel="canonical"[^>]*>/, '\n    <meta name="robots" content="noindex" />'));
+  // Panel, yayının tamamlandığını bu dosyadan anlar.
+  writeFileSync(out + "/surum.json", JSON.stringify({ surum: process.env.GITHUB_SHA || "yerel" }));
   writeFileSync(out + "/.nojekyll", "");
   writeFileSync(out + "/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.keys(pages).map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
 }

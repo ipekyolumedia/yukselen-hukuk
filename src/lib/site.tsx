@@ -1,15 +1,18 @@
 // @ts-nocheck
-import { Fragment } from "react";
-import { ICERIK } from "../site/icerik";
+import { Fragment, useSyncExternalStore } from "react";
+import { getIcerik, ICERIK, onIcerik } from "../site/icerik";
 
-// Tüm içerik src/site/icerik.ts dosyasından gelir; site hiçbir sunucuya istek göndermez.
-export const useSite = () => ICERIK;
-export const useTexts = () => ICERIK.texts;
+// Tüm içerik src/site/icerik.json dosyasından gelir; site hiçbir sunucuya istek göndermez.
+export const useSite = () => useSyncExternalStore(onIcerik, getIcerik);
+export const useTexts = () => useSite().texts;
 
 // Site GitHub Pages'te alt klasörde (BASE_URL) çalışır; bağlantı ve görsel yolları buna göre kurulur.
 const BASE = String(import.meta.env.BASE_URL || "/").replace(/\/$/, "");
 export const u = (path = "/") => BASE + (path.startsWith("/") ? path : "/" + path);
-export const asset = (p) => u("/" + String(p).replace(/^\/+/, ""));
+export const asset = (p) => /^data:image\//.test(p) ? p : u("/" + String(p).replace(/^\/+/, ""));
+
+// Köşeli parantezli küçük etiket; boş bırakılırsa gösterilmez.
+export const Mono = ({ t, light, children }) => (t ? <span className={`acy-mono${light ? " acy-mono--light" : ""}`}>[ {t}{children} ]</span> : null);
 
 export const seoHead = (path) => () => {
   const s = ICERIK.seo[path];

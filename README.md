@@ -4,15 +4,22 @@ Av. Arb. Metin Kazan (Etimesgut / Ankara) için web sitesi. Hazırlayan: İpekyo
 
 **Adres:** https://ipekyolumedia.github.io/yukselen-hukuk/
 
-Site tamamen statiktir: sunucu, veritabanı ve yönetim paneli yoktur.
+Site statiktir; sunucu ve veritabanı yoktur.
 
-## İçerik nasıl değiştirilir?
+## Yönetim paneli
 
-Bütün yazılar ve ayarlar tek dosyadadır: [`src/site/icerik.ts`](src/site/icerik.ts)
+Adres: https://ipekyolumedia.github.io/yukselen-hukuk/yonetim · Kaynak: `src/panel/`
 
-1. GitHub'da dosyayı açın, kalem (Edit) simgesine basın.
-2. Tırnak içindeki yazıyı değiştirin. Tırnak ve virgülleri silmeyin.
-3. "Commit changes" ile kaydedin. Site 1-2 dakika içinde kendiliğinden güncellenir.
+- Başlıklar, metinler, logo, görseller, ekip, projeler, makaleler, hizmetler, politikalar ve iletişim bilgileri buradan değişir.
+- "Yayınla" düğmesi `src/site/icerik.json` dosyasına commit yazar; site 1-2 dakikada yeniden yayınlanır.
+- Panel, bu depoya yazabilen kişisel bir GitHub erişim anahtarıyla çalışır. Anahtar koda yazılmaz; kullanıcının cihazında kendi şifresiyle kilitli durur.
+- Anahtar oluşturma: GitHub > Settings > Developer settings > Fine-grained tokens. Resource owner: `ipekyolumedia`, yalnızca bu depo, izin: Contents = Read and write.
+- Her kişi veya cihaz için ayrı anahtar verin. Erişimi kaldırmak için ilgili anahtarı GitHub'da silin.
+- `/yonetim#gez`: anahtarsız gezinti; hiçbir şey kaydedilmez.
+
+## İçerik dosyası
+
+Tüm içerik: [`src/site/icerik.json`](src/site/icerik.json). Panel yerine GitHub'da elle de düzenlenebilir.
 
 | Bölüm | Ne içerir |
 |---|---|
@@ -21,6 +28,7 @@ Bütün yazılar ve ayarlar tek dosyadadır: [`src/site/icerik.ts`](src/site/ice
 | `calcs` | Hesaplama araçlarının sırası ve açık/kapalı durumu (`on: true / false`) |
 | `team`, `projects`, `gallery` | Ekip, kitaplar ve diğer projeler, ofis fotoğrafları |
 | `principles`, `faq`, `articles`, `services` | İlkeler, sık sorulan sorular, makaleler, hizmetler |
+| `menu` | Menüdeki ve butonlardaki sayfa adları |
 | `texts` | Başlıklar, uyarılar, form kutucukları, KVKK / açık rıza / çerez metinleri |
 | `seo` | Sayfa başlıkları ve arama motoru açıklamaları |
 

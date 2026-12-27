@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { wa } from "../../lib/acy-data";
+import { num } from "./CalcKit";
 import { IconCalc, IconWhatsApp } from "./icons";
 
 const tl = (n: number) => n.toLocaleString("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 2 });
-const num = (s: string) => Number(String(s).replace(/\./g, "").replace(",", ".")) || 0;
 
 type T = { id: string; label: string; rates: [number, number, number, number]; zorunlu: boolean; min: number };
 const TYPES: T[] = [

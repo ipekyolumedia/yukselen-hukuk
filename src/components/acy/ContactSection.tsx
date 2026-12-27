@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { useState } from "react";
 import { CONTACT, SERVICES, wa } from "../../lib/acy-data";
-import { asset, rich, u, useSite, useTexts } from "../../lib/site";
+import { asset, Mono, rich, u, useSite, useTexts } from "../../lib/site";
 import { IconArrowUR, IconCalendar, IconClock, IconMail, IconPhone, IconPin, IconWhatsApp } from "./icons";
 
 export function ContactSection({ id = "iletisim", heading = true }) {
@@ -30,7 +30,7 @@ export function ContactSection({ id = "iletisim", heading = true }) {
         <div className="cbg__info">
           {heading && (
             <>
-              <span className="acy-mono acy-mono--light">[ İletişim · Randevu ]</span>
+              <Mono light t={tx.contactLabel} />
               <h2>{rich(tx.contactTitle)}</h2>
               <p>{tx.contactLede}</p>
             </>
@@ -48,7 +48,7 @@ export function ContactSection({ id = "iletisim", heading = true }) {
           </div>
         </div>
         <form className="rform rform--glass" onSubmit={send}>
-          <span className="acy-mono acy-mono--light">[ Randevu formu ]</span>
+          <Mono light t={tx.formLabel} />
           <div className="rform__two">
             <label><span>Ad soyad *</span><input value={f.ad} onChange={set("ad")} autoComplete="name" /></label>
             <label><span>Telefon *</span><input value={f.tel} onChange={set("tel")} inputMode="tel" autoComplete="tel" /></label>
@@ -82,7 +82,7 @@ export function ContactSection({ id = "iletisim", heading = true }) {
           <label className="rform__check"><input type="checkbox" checked={riza} onChange={(e) => setRiza(e.target.checked)} required /> <span>{linkify(tx.rizaCheck, "/acik-riza-metni")}</span></label>
           <button type="submit" className="cta-form"><IconCalendar size={18} /> Randevu talebini gönder</button>
           {err && <p className="calc__err" role="alert">{err}</p>}
-          <p className="rform__kvkk">Talebiniz WhatsApp üzerinden iletilir; bilgileriniz yalnızca randevu oluşturmak için kullanılır.</p>
+          {tx.formNote && <p className="rform__kvkk">{tx.formNote}</p>}
         </form>
       </div>
     </section>

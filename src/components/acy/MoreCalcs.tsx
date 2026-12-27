@@ -306,7 +306,7 @@ export function IscilikCalculator() {
     if (!u) return setErr("Lütfen brüt aylık ücreti girin.");
     setErr("");
     const y = Math.max(0, num(yil));
-    let hak = y < 1 ? 0 : y < 5 ? 14 : y < 15 ? 20 : 26;
+    let hak = y < 1 ? 0 : y <= 5 ? 14 : y < 15 ? 20 : 26;
     if (genc && y >= 1) hak = Math.max(hak, 20);
     const saatlik = u / 225;
     const fm = saatlik * 1.5 * num(saat);
@@ -334,7 +334,7 @@ export function IscilikCalculator() {
         <Btn>Alacakları hesapla</Btn>
         {err && <p className="calc__err" role="alert">{err}</p>}
       </form>
-      <Result res={res} empty={{ h: "Ücretinizi ve çalışma bilgilerinizi girin.", steps: ["Saat ücreti: aylık brüt ücret / 225.", "Fazla mesai: saat ücreti × 1,5.", "İzin hakkı: 1-5 yıl 14, 5-15 yıl 20, 15 yıl ve üzeri 26 gün."], disc: "4857 sayılı İş Kanunu m.41 ve m.53-59'a göre tahminidir." }} />
+      <Result res={res} empty={{ h: "Ücretinizi ve çalışma bilgilerinizi girin.", steps: ["Saat ücreti: aylık brüt ücret / 225.", "Fazla mesai: saat ücreti × 1,5.", "İzin hakkı: 1-5 yıl (5 yıl dahil) 14, 5 yıldan fazla 15 yıldan az 20, 15 yıl ve üzeri 26 gün."], disc: "4857 sayılı İş Kanunu m.41 ve m.53-59'a göre tahminidir." }} />
     </div>
   );
 }

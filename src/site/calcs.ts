@@ -1,5 +1,5 @@
 // @ts-nocheck
-// Hesaplama araçlarının listesi (açma/kapama ve sıralama: icerik.ts → calcs).
+// Hesaplama araçlarının listesi (açma/kapama ve sıralama: icerik.json → calcs).
 export const CALC_META = [
   { id: "infaz", t: "İnfaz hesaplama" },
   { id: "kidem", t: "Kıdem ve ihbar" },

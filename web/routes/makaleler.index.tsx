@@ -2,7 +2,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { PageShell } from "@/components/acy/Chrome";
-import { fmtDate, rich, seoHead, useSite, useTexts, u, asset } from "@/lib/site";
+import { fmtDate, Mono, rich, seoHead, useSite, useTexts, u, asset } from "@/lib/site";
 import { IconArrowUR } from "@/components/acy/icons";
 
 export const Route = createFileRoute("/makaleler/")({
@@ -21,7 +21,7 @@ function Makaleler() {
       <section className="phead">
         <div className="acy-wrap phead__grid">
           <div>
-            <span className="acy-mono">[ Makalelerimiz ]</span>
+            <Mono t={tx.articlesLabel} />
             <h1>{rich(tx.articlesTitle)}</h1>
           </div>
           <p>{tx.articlesLede}</p>

@@ -19,7 +19,7 @@ export function CookieConsent() {
     window.addEventListener("yh-cookie-open", open);
     return () => window.removeEventListener("yh-cookie-open", open);
   }, []);
-  if (!show) return null;
+  if (!show || window.__yhPreview) return null;
   const save = (v) => { write({ necessary: true, ...v }); setC(v); setShow(false); setPrefs(false); };
   return (
     <div className="ck" role="dialog" aria-modal="false" aria-labelledby="ck-title">

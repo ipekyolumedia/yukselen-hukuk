@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { useRef } from "react";
-import { initials, rich, useSite, useTexts, u, asset } from "../../lib/site";
+import { initials, Mono, rich, useSite, useTexts, u, asset } from "../../lib/site";
 import { IconArrow, IconArrowUR } from "./icons";
 
 export function Avatar({ m, size = 120 }) {
@@ -22,7 +22,7 @@ export function TeamStrip() {
       <div className="acy-wrap">
         <div className="team__head">
           <div>
-            <span className="acy-mono">[ {tx.teamLabel} ]</span>
+            <Mono t={tx.teamLabel} />
             {tx.teamTitle && <h2>{rich(tx.teamTitle)}</h2>}
           </div>
           <div className="team__nav">

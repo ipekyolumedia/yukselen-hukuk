@@ -7,7 +7,7 @@ import { CalcHub, CALC_TABS } from "@/components/acy/CalcHub";
 import { ContactSection } from "@/components/acy/ContactSection";
 import { TeamStrip } from "@/components/acy/TeamStrip";
 import { CONTACT, RANDEVU_TEXT, SERVICES, wa } from "@/lib/acy-data";
-import { rich, seoHead, splitAddress, useSite, useTexts, u, asset } from "@/lib/site";
+import { Mono, rich, seoHead, splitAddress, useSite, useTexts, u, asset } from "@/lib/site";
 import { enabledCalcs } from "@/site/calcs";
 import { IconArrowUR, IconCalendar, IconChevron, IconClock, IconPhone, IconPin, IconWhatsApp, IconCalc, IconMail, IconScale, IconHandshake, IconGrid, IconArrow } from "@/components/acy/icons";
 
@@ -58,24 +58,24 @@ function Index() {
       <section className="hero hero--bg" style={{ "--hero-bg": `url(${heroBg})` }}>
         <div className="acy-wrap hero__grid">
           <div className="hero__copy">
-            <span className="acy-mono acy-mono--light">[ {tx.heroLabel} ]</span>
+            <Mono light t={tx.heroLabel} />
             <h1>{rich(tx.heroTitle)}</h1>
             <p className="hero__lede">{tx.heroLede}</p>
             <div className="hero__btns">
               <a className="cta-randevu" href="#iletisim">
                 <IconCalendar size={18} />
-                Randevu Al
+                {site.menu.cta}
               </a>
               <button className="cta-hizmet" onClick={() => openSvc()} aria-expanded={svcOpen} aria-controls="hizmetler">
-                Hizmetlerimiz
+                {tx.servicesLabel}
                 <IconChevron size={17} className={svcOpen ? "rot" : undefined} />
               </button>
               <a className="cta-hizmet" href={u("/projelerimiz")}>
-                Projelerimiz
+                {site.menu.projects}
                 <IconArrowUR size={16} />
               </a>
               <a className="cta-hizmet" href={u("/iletisim")}>
-                İletişim
+                {site.menu.contact}
                 <IconArrow size={16} />
               </a>
             </div>
@@ -112,7 +112,7 @@ function Index() {
         <div className="acy-wrap tiles__grid">
           <button className="tile" onClick={() => openSvc(true)}>
             <IconGrid size={24} />
-            <span><b>Hizmetlerimiz</b><small>{SERVICES.length} faaliyet alanı, alt başlıklarıyla</small></span>
+            <span><b>{tx.servicesLabel}</b><small>{SERVICES.length} faaliyet alanı, alt başlıklarıyla</small></span>
             <IconArrowUR size={16} className="tile__go" />
           </button>
           {calcs.includes("infaz") && <a className="tile" href="#infaz">
@@ -137,7 +137,7 @@ function Index() {
         {svcOpen && (
           <div className="acy-wrap">
             <div className="svcwrap__head">
-              <span className="acy-mono">[ Hizmetlerimiz · {SERVICES.length} faaliyet alanı ]</span>
+              <Mono t={tx.servicesLabel}> · {SERVICES.length} faaliyet alanı</Mono>
               <button className="svcwrap__close" onClick={() => setSvcOpen(false)}>Kapat</button>
             </div>
             <ServicesPanel />

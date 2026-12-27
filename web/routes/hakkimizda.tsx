@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { asset, rich, seoHead, u, useSite, useTexts } from "@/lib/site";
+import { asset, Mono, rich, seoHead, u, useSite, useTexts } from "@/lib/site";
 import { enabledCalcs } from "@/site/calcs";
 import { PageShell } from "@/components/acy/Chrome";
 import { CONTACT, RANDEVU_TEXT, wa } from "@/lib/acy-data";
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/hakkimizda")({
 });
 
 
-const QUICK = [{ t: "Hizmetlerimiz", h: "/#hizmetler" }, { t: "İnfaz hesaplama", h: "/#infaz", calc: "infaz" }, { t: "Kıdem ve ihbar tazminatı", h: "/#kidem", calc: "kidem" }, { t: "Arabuluculuk ücreti", h: "/#arabuluculuk", calc: "arabuluculuk" }];
+const QUICK = [{ h: "/#hizmetler" }, { t: "İnfaz hesaplama", h: "/#infaz", calc: "infaz" }, { t: "Kıdem ve ihbar tazminatı", h: "/#kidem", calc: "kidem" }, { t: "Arabuluculuk ücreti", h: "/#arabuluculuk", calc: "arabuluculuk" }];
 
 function Gallery() {
   const { gallery = [] } = useSite();
@@ -22,7 +22,7 @@ function Gallery() {
   return (
     <section id="ofisimizden-kareler" className="gal">
       <div className="acy-wrap">
-        <span className="acy-mono">[ Ofisimizden kareler ]</span>
+        <Mono t={tx.galleryLabel} />
         <h2>{rich(tx.galleryTitle)}</h2>
         {gallery.length === 0 ? (
           <p className="empty">Ofisimizden fotoğraflar çok yakında burada olacak.</p>
@@ -60,7 +60,7 @@ function Hakkimizda() {
       <section className="phead">
         <div className="acy-wrap phead__grid">
           <div>
-            <span className="acy-mono">[ Hakkımızda ]</span>
+            <Mono t={site.menu.about} />
             <h1>{rich(tx.aboutTitle)}</h1>
           </div>
 <p>{tx.aboutLede}</p>
@@ -70,15 +70,15 @@ function Hakkimizda() {
       <section className="vm">
         <div className="acy-wrap vm__grid">
           <article className="vm__card vm__card--dark">
-            <span className="acy-mono acy-mono--light">[ Vizyon ]</span>
+            <Mono light t={tx.visionLabel} />
             <p>{tx.aboutVision}</p>
           </article>
           <article className="vm__card">
-            <span className="acy-mono">[ Misyon ]</span>
+            <Mono t={tx.missionLabel} />
             <p>{tx.aboutMission}</p>
           </article>
           <article className="vm__card vm__card--brass">
-            <span className="acy-mono">[ Kurucu avukat ]</span>
+            <Mono t={tx.founderLabel} />
             <p>{tx.aboutFounder}</p>
             <small>{tx.aboutFounderSub}</small>
             <a className="cta-band" href={CONTACT.tel}>Hemen arayın <IconArrowUR size={15} /></a>
@@ -88,7 +88,7 @@ function Hakkimizda() {
 
       <section className="ilke ilke--flat">
         <div className="acy-wrap">
-          <span className="acy-mono">[ {tx.principlesTitle} ]</span>
+          <Mono t={tx.principlesTitle} />
           <div className="ilke__grid">
             {PRINCIPLES.map((p, i) => (
               <div key={p.id || p.t} className="ilke__item">
@@ -106,13 +106,13 @@ function Hakkimizda() {
       <section className="faq">
         <div className="acy-wrap faq__grid">
           <div>
-            <span className="acy-mono">[ Sık sorulan sorular ]</span>
+            <Mono t={tx.faqLabel} />
             <h2>{rich(tx.faqTitle)}</h2>
             <div className="arts">
               <span className="acy-mono">[ Hızlı erişim ]</span>
               {QUICK.filter((a) => !a.calc || calcs.includes(a.calc)).map((a) => (
-                <a key={a.t} href={u(a.h)}>
-                  {a.t} <IconArrowUR size={14} />
+                <a key={a.h} href={u(a.h)}>
+                  {a.t || tx.servicesLabel} <IconArrowUR size={14} />
                 </a>
               ))}
             </div>

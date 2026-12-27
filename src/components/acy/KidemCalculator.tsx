@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { wa } from "../../lib/acy-data";
+import { num } from "./CalcKit";
 import { IconCalc, IconWhatsApp } from "./icons";
 
 export const KIDEM_TAVAN = 73729.87; // 01.07.2026 - 31.12.2026
 const DAMGA = 0.00759;
 const tl = (n: number) => n.toLocaleString("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 2 });
-const num = (s: string) => Number(String(s).replace(/\./g, "").replace(",", ".")) || 0;
 
 type Row = { k: string; v: string; sub?: string; strong?: boolean };
 

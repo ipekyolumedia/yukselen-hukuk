@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as YonetimRouteImport } from './routes/yonetim'
 import { Route as ProjelerimizRouteImport } from './routes/projelerimiz'
 import { Route as KvkkAydinlatmaMetniRouteImport } from './routes/kvkk-aydinlatma-metni'
 import { Route as IletisimRouteImport } from './routes/iletisim'
@@ -20,6 +21,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as MakalelerIndexRouteImport } from './routes/makaleler.index'
 import { Route as MakalelerIdRouteImport } from './routes/makaleler.$id'
 
+const YonetimRoute = YonetimRouteImport.update({
+  id: '/yonetim',
+  path: '/yonetim',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjelerimizRoute = ProjelerimizRouteImport.update({
   id: '/projelerimiz',
   path: '/projelerimiz',
@@ -80,6 +86,7 @@ export interface FileRoutesByFullPath {
   '/iletisim': typeof IletisimRoute
   '/kvkk-aydinlatma-metni': typeof KvkkAydinlatmaMetniRoute
   '/projelerimiz': typeof ProjelerimizRoute
+  '/yonetim': typeof YonetimRoute
   '/makaleler/$id': typeof MakalelerIdRoute
   '/makaleler/': typeof MakalelerIndexRoute
 }
@@ -92,6 +99,7 @@ export interface FileRoutesByTo {
   '/iletisim': typeof IletisimRoute
   '/kvkk-aydinlatma-metni': typeof KvkkAydinlatmaMetniRoute
   '/projelerimiz': typeof ProjelerimizRoute
+  '/yonetim': typeof YonetimRoute
   '/makaleler/$id': typeof MakalelerIdRoute
   '/makaleler': typeof MakalelerIndexRoute
 }
@@ -105,6 +113,7 @@ export interface FileRoutesById {
   '/iletisim': typeof IletisimRoute
   '/kvkk-aydinlatma-metni': typeof KvkkAydinlatmaMetniRoute
   '/projelerimiz': typeof ProjelerimizRoute
+  '/yonetim': typeof YonetimRoute
   '/makaleler/$id': typeof MakalelerIdRoute
   '/makaleler/': typeof MakalelerIndexRoute
 }
@@ -119,6 +128,7 @@ export interface FileRouteTypes {
     | '/iletisim'
     | '/kvkk-aydinlatma-metni'
     | '/projelerimiz'
+    | '/yonetim'
     | '/makaleler/$id'
     | '/makaleler/'
   fileRoutesByTo: FileRoutesByTo
@@ -131,6 +141,7 @@ export interface FileRouteTypes {
     | '/iletisim'
     | '/kvkk-aydinlatma-metni'
     | '/projelerimiz'
+    | '/yonetim'
     | '/makaleler/$id'
     | '/makaleler'
   id:
@@ -143,6 +154,7 @@ export interface FileRouteTypes {
     | '/iletisim'
     | '/kvkk-aydinlatma-metni'
     | '/projelerimiz'
+    | '/yonetim'
     | '/makaleler/$id'
     | '/makaleler/'
   fileRoutesById: FileRoutesById
@@ -156,12 +168,20 @@ export interface RootRouteChildren {
   IletisimRoute: typeof IletisimRoute
   KvkkAydinlatmaMetniRoute: typeof KvkkAydinlatmaMetniRoute
   ProjelerimizRoute: typeof ProjelerimizRoute
+  YonetimRoute: typeof YonetimRoute
   MakalelerIdRoute: typeof MakalelerIdRoute
   MakalelerIndexRoute: typeof MakalelerIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/yonetim': {
+      id: '/yonetim'
+      path: '/yonetim'
+      fullPath: '/yonetim'
+      preLoaderRoute: typeof YonetimRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projelerimiz': {
       id: '/projelerimiz'
       path: '/projelerimiz'
@@ -244,6 +264,7 @@ const rootRouteChildren: RootRouteChildren = {
   IletisimRoute: IletisimRoute,
   KvkkAydinlatmaMetniRoute: KvkkAydinlatmaMetniRoute,
   ProjelerimizRoute: ProjelerimizRoute,
+  YonetimRoute: YonetimRoute,
   MakalelerIdRoute: MakalelerIdRoute,
   MakalelerIndexRoute: MakalelerIndexRoute,
 }

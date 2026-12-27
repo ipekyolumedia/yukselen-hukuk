@@ -2,11 +2,25 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createRouter, RouterProvider } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
+import { setIcerik } from "@/site/icerik";
 import "@/fonts.css";
 import "@/acy.css";
 
 // Başlık ve açıklama sayfa HTML'inde hazır gelir; gezinirken React güncelleyebilsin diye ilk kopyalar kaldırılır.
 document.querySelectorAll('title, meta[name="description"]').forEach((el) => el.remove());
+
+// Yönetim panelinin canlı önizlemesi: yalnızca aynı adresteki panelden gelen taslağı uygular.
+if (window.parent !== window && new URLSearchParams(location.search).has("onizleme")) {
+  (window as any).__yhPreview = true;
+  window.addEventListener("message", (e) => {
+    if (e.origin !== location.origin || e.source !== window.parent) return;
+    if (e.data?.type === "yh-icerik") setIcerik(e.data.icerik);
+    if (e.data?.type === "yh-git") router.navigate({ to: e.data.path, hash: e.data.hash }).then(() => e.data.hash
+      ? setTimeout(() => document.getElementById(e.data.hash)?.scrollIntoView({ block: "start" }), 150)
+      : window.scrollTo(0, 0));
+  });
+  window.parent.postMessage({ type: "yh-hazir" }, location.origin);
+}
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
 

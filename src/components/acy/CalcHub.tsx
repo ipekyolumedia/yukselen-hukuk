@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { useEffect, useState } from "react";
-import { useSite, useTexts } from "../../lib/site";
+import { Mono, useSite, useTexts } from "../../lib/site";
 import { enabledCalcs } from "../../site/calcs";
 import { InfazCalculator } from "./InfazCalculator";
 import { KidemCalculator } from "./KidemCalculator";
@@ -44,7 +44,7 @@ export function CalcHub() {
     <>
       <div className="infaz__head">
         <div>
-          <span className="acy-mono">[ Hesaplama araçları · {String(i + 1).padStart(2, "0")}/{String(TABS.length).padStart(2, "0")} ]</span>
+          <Mono t={tx.calcsLabel}> · {String(i + 1).padStart(2, "0")}/{String(TABS.length).padStart(2, "0")}</Mono>
           <h2>{cur.t}</h2>
         </div>
         <p>{cur.d}</p>
