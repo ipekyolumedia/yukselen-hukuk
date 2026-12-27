@@ -2,6 +2,7 @@
 import { createRootRoute, HeadContent, Link, Outlet } from "@tanstack/react-router";
 
 export const Route = createRootRoute({
+  head: () => ({ meta: [{ title: "Yükselen Hukuk & Arabuluculuk" }] }),
   component: Root,
   notFoundComponent: () => (
     <div className="acy acy-404" style={{ minHeight: "100vh" }}>
